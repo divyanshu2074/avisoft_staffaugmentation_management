@@ -36,7 +36,8 @@ const CONFIG_STORAGE_KEY = 'avisoft_bda_config_v1';
 const AUTH_STORAGE_KEY = 'avisoft_bda_user_v1';
 
 const DEFAULT_CONFIG: ConnectionConfig = {
-  appsScriptUrl: '',
+  appsScriptUrl:
+    'https://script.google.com/macros/s/AKfycbxWLdNY2njy5PUuy05FGIxdnQf75zriYrxKP1xF3LAGJ9qkk0OHA_D_DtcDnTh6ggAh/exec',
   apiToken: '',
   geminiApiKey: '',
   geminiModel: 'gemini-2.5-flash',
@@ -212,7 +213,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (!res.ok || !res.data) {
         throw new Error(res.error || 'Failed to read Google Sheets');
       }
-      const incoming = { ...EMPTY_DATABASE, ...res.data };
+      const incoming: AppDatabase = {
+        ...EMPTY_DATABASE,
+        ...res.data,
+        Users:
+          res.data.Users && res.data.Users.length > 0
+            ? res.data.Users
+            : EMPTY_DATABASE.Users,
+      };
       setDb(incoming);
       setSyncStatus('synced');
       setLastSyncAt(new Date().toISOString());

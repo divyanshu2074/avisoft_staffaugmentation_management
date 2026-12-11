@@ -58,5 +58,5 @@ npm run build
 
 ## GitHub Pages Deployment
 
-The repository includes `.github/workflows/deploy.yml`, which automatically builds and deploys `dist/` to GitHub Pages on every push to `main`.
-Ensure **Settings → Pages → Build and deployment → Source** is set to **GitHub Actions** in your GitHub repository.
+The repository includes `.github/workflows/deploy.yml`, which automatically builds and deploys `dist/` to GitHub Pages on every push to `main` (with `enablement: true` on `actions/configure-pages@v5`).
+Ensure **Settings → Pages → Build and deployment → Source** is set to **GitHub Actions** in your GitHub repository if not automatically enabled.
